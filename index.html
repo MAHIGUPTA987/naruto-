@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Boyfriend's Day, Adeem! 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffc3d4 0%, #ffe5ec 50%, #ffd6e0 100%);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: floatHeart 15s infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Opening Animation */
+        .opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa6c1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOut 1s 3.5s forwards;
+        }
+
+        .opening-screen h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: scaleIn 1s ease-out;
+            margin-bottom: 20px;
+        }
+
+        .opening-screen p {
+            font-size: 1.5em;
+            color: white;
+            animation: fadeIn 1s 1.5s both;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            opacity: 0;
+            animation: contentFadeIn 1s 4s forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes contentFadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #d4154b;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.8em;
+            color: #ff4d7d;
+            font-style: italic;
+        }
+
+        /* Love Counter */
+        .love-counter {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(212, 21, 75, 0.2);
+            margin-bottom: 60px;
+            border: 3px solid #ffb3c6;
+        }
+
+        .love-counter h2 {
+            color: #d4154b;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .counter-display {
+            font-size: 3em;
+            color: #ff4d7d;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .counter-label {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        /* Love Letter */
+        .love-letter {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(212, 21, 75, 0.2);
+            margin-bottom: 60px;
+            border: 3px solid #ffc9d4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '❤️';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3em;
+            opacity: 0.1;
+        }
+
+        .love-letter h2 {
+            color: #d4154b;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .love-letter p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #d4154b;
+            font-size: 1.3em;
+            margin-top: 30px;
+        }
+
+        /* Photo Gallery */
+        .photo-section {
+            margin-bottom: 60px;
+        }
+
+        .photo-section h2 {
+            text-align: center;
+            color: #d4154b;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .photo-item {
+            position: relative;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px) rotate(0deg) !important;
+            box-shadow: 0 15px 40px rgba(212, 21, 75, 0.3);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            color: #d4154b;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        /* Love Popup */
+        .love-popup {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5em;
+            color: #d4154b;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.8);
+            z-index: 1000;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-100px); }
+        }
+
+        /* Reasons Section - Heart Flash Cards */
+        .reasons-section {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .reasons-section h2 {
+            color: #d4154b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .reasons-section > p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+
+        .heart-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .heart-card {
+            perspective: 1000px;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .heart-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .heart-card.flipped .heart-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .heart-card-front, .heart-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(212, 21, 75, 0.3);
+        }
+
+        .heart-card-front {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            flex-direction: column;
+        }
+
+        .heart-card-front .heart-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .heart-card-front .reason-number {
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .heart-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            padding: 25px;
+            flex-direction: column;
+            border: 3px solid #ffc9d4;
+        }
+
+        .heart-card-back h3 {
+            color: #d4154b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .heart-card-back p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* Future Dreams */
+        .future-section {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(212, 21, 75, 0.2);
+            margin-bottom: 60px;
+            border: 3px solid #ffc9d4;
+        }
+
+        .future-section h2 {
+            color: #d4154b;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .dream-item {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .dream-item span {
+            font-size: 2em;
+            margin-right: 20px;
+        }
+
+        .dream-item p {
+            color: #555;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #d4154b;
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .header p { font-size: 1.3em; }
+            .love-letter { padding: 30px; }
+            .photo-gallery { grid-template-columns: 1fr; }
+            .heart-cards-container { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+            .heart-card { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Animation -->
+    <div class="opening-screen">
+        <h1>Happy Boyfriend's Day 💕</h1>
+        <p>To The Love of My Life</p>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <h1>Happy Boyfriend's Day, Adeem! 💕</h1>
+            <p>To the love of my life, my everything</p>
+        </div>
+
+        <!-- Love Counter -->
+        <div class="love-counter">
+            <h2>Our Beautiful Journey Together 💑</h2>
+            <div class="counter-display" id="dayCounter">0</div>
+            <div class="counter-label">Days of Love & Happiness</div>
+            <p style="color: #999; margin-top: 15px; font-size: 1.1em;">Since December 13, 2024</p>
+        </div>
+
+        <!-- Love Letter -->
+        <div class="love-letter">
+            <h2>My Dearest Baby 💌</h2>
+            <p>My love, as I sit down to write this, my heart overflows with emotions that words can barely capture. You are not just my boyfriend; you are my safe haven, my greatest blessing, and the person who makes every moment worth living.</p>
+            
+            <p>I am so incredibly proud of you, baby. The way you handle life with such grace and strength amazes me every single day. Even when storms come your way, you stand tall and make sure I'm sheltered from every drop of rain. Your resilience, your kindness, and your unwavering spirit inspire me to be better. You are truly a gem, and I feel blessed beyond measure to call you mine.</p>
+            
+            <p>You are so precious to me, my love. More precious than you could ever imagine. The way you care for me, respect me, and make me feel like the most special person in the world – it's something I cherish with every beat of my heart. When you feed me with your own hands, when you surprise me with my favorite things, when you listen to me with such patience... these aren't just gestures, they're proof of a love so pure and beautiful.</p>
+            
+            <p>Baby, I need to say something that's been heavy on my heart. I'm truly sorry for the times I've been rude or when my words have hurt you. You don't deserve that, not even for a moment. Sometimes I let my emotions get the better of me, and I end up hurting the person I love most. Please forgive me for those moments. You handle everything with such maturity and love, and I promise to work on being better for you, for us.</p>
+            
+            <p>Keep shining, my love. Keep being the ambitious, incredible person you are. Your dreams are beautiful, and I believe in every single one of them. Keep chasing them with that fire in your eyes, because I'll be right there beside you, cheering you on, holding your hand through it all. Together, we're unstoppable.</p>
+            
+            <p>Thank you for being you. Thank you for your smile that brightens my darkest days. Thank you for opening your heart to me, for listening to me, for making me feel heard and valued. You make me happier than I ever thought possible.</p>
+            
+            <p>I love you more than words could ever express, and I always will. You are my forever, Adeem.</p>
+            
+            <div class="signature">Forever yours, Mahi ❤️</div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="photo-section">
+            <h2>Our Beautiful Moments 📸</h2>
+            <div class="photo-gallery" id="photoGallery"></div>
+        </div>
+
+        <!-- 10 Reasons - Heart Flash Cards -->
+        <div class="reasons-section">
+            <h2>Reasons Why I Love You 💝</h2>
+            <p>Click on each heart to flip and discover why you're so special to me</p>
+            <div class="heart-cards-container" id="heartCards"></div>
+        </div>
+
+        <!-- Future Dreams -->
+        <div class="future-section">
+            <h2>Our Future Together 🌟</h2>
+            <div class="dream-item">
+                <span>💍</span>
+                <p>I want to marry you and spend forever by your side</p>
+            </div>
+            <div class="dream-item">
+                <span>🏡</span>
+                <p>Live together happily in our own little paradise</p>
+            </div>
+            <div class="dream-item">
+                <span>🎯</span>
+                <p>Support each other and be successful in our respective fields</p>
+            </div>
+            <div class="dream-item">
+                <span>✈️</span>
+                <p>Explore different countries together and create memories around the world</p>
+            </div>
+            <div class="dream-item">
+                <span>❤️</span>
+                <p>Grow old together, hand in hand, forever in love</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>I love you to the moon and back, Adeem! 🌙✨</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Forever and Always - Your Baby 💕</p>
+        </div>
+    </div>
+
+    <script>
+        // Photo URLs
+        const photos = [
+            { url: 'https://i.postimg.cc/htS8Nvd4/IMG-20241207-WA0041.jpg', caption: 'Every moment with you is magical ✨' },
+            { url: 'https://i.postimg.cc/k5HxVyhK/IMG-20250110-WA0011.jpg', caption: 'You make my heart smile 💕' },
+            { url: 'https://i.postimg.cc/N0n1yxP2/IMG-20250110-WA0012.jpg', caption: 'My favorite person in the world 🌍' },
+            { url: 'https://i.postimg.cc/7Y4SThmP/IMG-20250802-WA0025.jpg', caption: 'Forever grateful for you 🙏' },
+            { url: 'https://i.postimg.cc/jdhP6TFb/IMG-20250906-WA0011.jpg', caption: 'You are my happiness 😊' },
+            { url: 'https://i.postimg.cc/RZy67yhB/Whats-App-Image-2025-10-03-at-4-00-17-PM.jpg', caption: 'Love you beyond words 💖' },
+            { url: 'https://i.postimg.cc/t4wZ3wJH/Whats-App-Image-2025-10-03-at-4-01-58-PM.jpg', caption: 'My one and only 👑' },
+            { url: 'https://i.postimg.cc/3xV4XVRc/Whats-App-Image-2025-10-03-at-4-02-00-PM.jpg', caption: 'Together is my favorite place 🏠' },
+            { url: 'https://i.postimg.cc/Sx3263st/Whats-App-Image-2025-10-03-at-4-02-00-PM-1.jpg', caption: 'You complete me ❤️' },
+            { url: 'https://i.postimg.cc/mgJzYJDp/Whats-App-Image-2025-10-03-at-4-02-01-PM.jpg', caption: 'My greatest adventure 🗺️' },
+            { url: 'https://i.postimg.cc/K8R3gxZ0/Whats-App-Image-2025-10-03-at-4-02-02-PM.jpg', caption: 'Forever yours 💑' },
+            { url: 'https://i.postimg.cc/rwKRtM8h/Whats-App-Image-2025-10-03-at-4-02-02-PM-1.jpg', caption: 'You are my sunshine ☀️' },
+            { url: 'https://i.postimg.cc/t4wZ3wTF/Whats-App-Image-2025-10-03-at-4-02-03-PM.jpg', caption: 'Every day with you is a gift 🎁' },
+            { url: 'https://i.postimg.cc/wj7Rsg60/Whats-App-Image-2025-10-03-at-4-02-03-PM-1.jpg', caption: 'My heart belongs to you 💝' },
+            { url: 'https://i.postimg.cc/JzGHBM10/Whats-App-Image-2025-10-03-at-4-02-04-PM.jpg', caption: 'You make everything better 🌟' },
+            { url: 'https://i.postimg.cc/BnXP14qj/Whats-App-Image-2025-10-03-at-4-02-05-PM.jpg', caption: 'My love, my life 💞' },
+            { url: 'https://i.postimg.cc/dVLZTwqL/Whats-App-Image-2025-10-03-at-4-02-06-PM.jpg', caption: 'With you, I am home 🏡' },
+            { url: 'https://i.postimg.cc/XYpBy4V7/Whats-App-Image-2025-10-03-at-4-02-07-PM.jpg', caption: 'You are my forever 💫' },
+            { url: 'https://i.postimg.cc/7YBT6fyx/Whats-App-Image-2025-10-03-at-4-02-09-PM.jpg', caption: 'My heart beats for you 💓' },
+            { url: 'https://i.postimg.cc/BQh16XGS/Whats-App-Image-2025-10-03-at-4-03-20-PM.jpg', caption: 'Love you endlessly ∞' },
+            { url: 'https://i.postimg.cc/xTsbCcSn/Whats-App-Image-2025-10-03-at-4-03-21-PM.jpg', caption: 'You are my dream come true 🌈' }
+        ];
+
+        // 10 Reasons
+        const reasons = [
+            { title: "Your Beautiful Soul 💫", text: "The way you gossip with me, sharing every little detail of your day, makes me feel so connected to you. You open yourself to me completely, and that trust means everything." },
+            { title: "Our Food Adventures 🍜", text: "I love how we both share this passion for street food! Exploring new places, trying different flavors together – these simple moments create the most beautiful memories." },
+            { title: "Your Respect 🙏", text: "The way you respect me, value my opinions, and treat me with such dignity makes me feel cherished. You see me as your equal, your partner, and that's so precious to me." },
+            { title: "Your Caring Heart 💝", text: "Baby, you take care of me in ways that touch my soul. From feeding me with your hands to making sure I'm always comfortable and happy – your care is my safe place." },
+            { title: "That Gorgeous Smile 😊", text: "Your smile has this magical power to light up my entire world. One look at your face, and all my worries fade away. You are my sunshine on the cloudiest days." },
+            { title: "You Make Me Happy 🌟", text: "You have this incredible gift of making me genuinely happy. Whether it's your silly jokes, sweet surprises, or just being there – you fill my life with joy and laughter." },
+            { title: "Your Trust 🤝", text: "You listen to me when you know I'm right, and you trust my judgment. That mutual respect and understanding we share is the foundation of something truly beautiful." },
+            { title: "Your Ambition 🎯", text: "I admire how driven and ambitious you are. Watching you chase your dreams with such determination inspires me to be better. Your goals are my goals, your success is my pride." },
+            { title: "Your Choices 💭", text: "I love your choices – from the little decisions to the big ones. The way you think, the way you prioritize, the values you hold dear – everything about you just makes sense to me." },
+            { title: "Your Openness 🌸", text: "You open yourself to me in ways that show your vulnerability and strength. You let me see the real you, and that honesty creates a bond that nothing can break." }
+        ];
+
+        // Shuffle array function
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Initialize Photos
+        function initPhotos() {
+            const gallery = document.getElementById('photoGallery');
+            const shuffledPhotos = shuffle([...photos]);
+            
+            shuffledPhotos.forEach((photo, index) => {
+                const photoDiv = document.createElement('div');
+                photoDiv.className = 'photo-item';
+                const rotation = Math.random() * 6 - 3;
+                photoDiv.style.transform = `rotate(${rotation}deg)`;
+                photoDiv.innerHTML = `
+                    <img src="${photo.url}" alt="Our Memory ${index + 1}" loading="lazy">
+                    <div class="photo-caption">${photo.caption}</div>
+                `;
+                photoDiv.addEventListener('click', () => showLove(photoDiv));
+                gallery.appendChild(photoDiv);
+            });
+        }
+
+        // Initialize Heart Cards
+        function initHeartCards() {
+            const container = document.getElementById('heartCards');
+            reasons.forEach((reason, index) => {
+                const card = document.createElement('div');
+                card.className = 'heart-card';
+                card.innerHTML = `
+                    <div class="heart-card-inner">
+                        <div class="heart-card-front">
+                            <div class="heart-icon">❤️</div>                          
+                        </div>
+                        <div class="heart-card-back">
+                            <h3>${reason.title}</h3>
+                            <p>${reason.text}</p>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+                container.appendChild(card);
+            });
+        }
+
+        // Show Love Popup on photo click
+        function showLove(element) {
+            const rect = element.getBoundingClientRect();
+            const popup = document.createElement('div');
+            popup.className = 'love-popup';
+            popup.textContent = 'I LOVE YOU ❤️';
+            popup.style.left = rect.left + rect.width / 2 + 'px';
+            popup.style.top = rect.top + 'px';
+            document.body.appendChild(popup);
+            setTimeout(() => popup.remove(), 2000);
+        }
+
+        // Love Counter
+        function updateCounter() {
+            const startDate = new Date('2024-12-13');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('dayCounter').textContent = diffDays;
+        }
+
+        // Random floating hearts
+        function createRandomHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.className = 'love-popup';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.fontSize = (Math.random() * 1 + 1) + 'em';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // Background floating hearts
+        function createBackgroundHearts() {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            initPhotos();
+            initHeartCards();
+            updateCounter();
+            createBackgroundHearts();
+            
+            // Random hearts every 5 seconds
+            setInterval(createRandomHeart, 5000);
+        });
+    </script>
+</body>
+</html>
